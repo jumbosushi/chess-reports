@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Chess Performance Reports</title>
+<style>
+  :root{
+    --bg:#070b16; --text:#eef2fb; --muted:#93a1bf; --dim:#64718f; --stroke:rgba(255,255,255,.1);
+    --serif:ui-serif,"New York","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,Roboto,system-ui,sans-serif;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;position:relative;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;z-index:-2;background:
+    radial-gradient(800px 520px at 10% -5%, rgba(56,217,232,.18), transparent 60%),
+    radial-gradient(800px 560px at 95% 10%, rgba(255,126,182,.18), transparent 62%),
+    radial-gradient(700px 520px at 55% 105%, rgba(180,140,255,.14), transparent 60%), var(--bg)}
+  body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.4;
+    background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(ellipse at center,#000 0%,transparent 75%);mask-image:radial-gradient(ellipse at center,#000 0%,transparent 75%)}
+  main{width:100%;max-width:980px}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#38d9e8;font-weight:600;display:flex;align-items:center;gap:10px;margin-bottom:16px}
+  .eyebrow::before{content:"";width:22px;height:1px;background:currentColor;opacity:.7}
+  h1{font-family:var(--serif);font-weight:700;font-size:clamp(36px,6vw,60px);letter-spacing:-.03em;line-height:1.02;margin:0 0 16px}
+  h1 em{font-style:italic;background:linear-gradient(92deg,#5eead4,#5aa9ff 40%,#ff7eb6 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);font-size:17px;line-height:1.6;max-width:640px;margin:0 0 34px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  a.card{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;position:relative;overflow:hidden;
+    background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid var(--stroke);
+    border-radius:22px;padding:26px;box-shadow:0 24px 60px -30px rgba(0,0,0,.7);transition:transform .2s,border-color .2s,background .2s}
+  a.card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.22);background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.035))}
+  .glow{position:absolute;inset:0;pointer-events:none;border-radius:inherit}
+  .card.j .glow{background:radial-gradient(420px 180px at 15% 0%,rgba(90,169,255,.22),transparent 70%)}
+  .card.t .glow{background:radial-gradient(420px 180px at 15% 0%,rgba(255,126,182,.22),transparent 70%)}
+  .top{display:flex;align-items:center;gap:14px}
+  .avatar{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:28px;flex:none}
+  .j .avatar{background:linear-gradient(145deg,#0f3d33,#14532d);border:1px solid rgba(61,220,151,.45);color:#3ddc97}
+  .t .avatar{background:linear-gradient(145deg,#4a1d3a,#2a1c52);border:1px solid rgba(255,126,182,.45);color:#ff7eb6}
+  .top h2{margin:0;font-size:21px;letter-spacing:-.01em}
+  .top p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+  .card p.desc{font-size:14.5px;line-height:1.6;color:#cfd8ec;margin:4px 0 2px}
+  .stats{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{font-size:12px;font-weight:650;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+  .j .pill{background:rgba(90,169,255,.12);color:#8cc0ff;border-color:rgba(90,169,255,.28)}
+  .t .pill{background:rgba(255,126,182,.12);color:#ff9fc8;border-color:rgba(255,126,182,.28)}
+  .go{margin-top:8px;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px}
+  .j .go{color:#7be3b6}.t .go{color:#ffb1d3}
+  footer{margin-top:34px;color:var(--dim);font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+  footer .dot{width:6px;height:6px;border-radius:50%;background:#3ddc97;display:inline-block;margin-right:6px}
+  @media (max-width:720px){
+    body{padding:34px 16px;justify-content:flex-start}
+    .grid{grid-template-columns:1fr}
+    a.card{padding:22px}
+    .lead{font-size:15.5px;margin-bottom:24px}
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Stockfish 19 · chess.com game reviews</div>
+  <h1>Chess performance reports,<br><em>decoded by Stockfish.</em></h1>
+  <p class="lead">Two seasons of chess.com games re-analysed move by move — rating journeys, opening labs, blunder patterns, habit data and personalised training plans. Pick a player.</p>
+  <div class="grid">
+    <a class="card j" href="./jumborookie/">
+      <div class="glow"></div>
+      <div class="top"><div class="avatar">♞</div><div><h2>jumborookie</h2><p>602 rated games · Feb 2024 – Dec 2026</p></div></div>
+      <p class="desc">Rapid rating journey 400 → 700 → 626, conversion leaks, opening lab, tilt &amp; clock habits and a five-leak training plan. 30,520 positions checked by Stockfish 19.</p>
+      <div class="stats"><span class="pill">606 games</span><span class="pill">66.7 avg accuracy</span><span class="pill">Peak 700</span><span class="pill">51.7% score</span></div>
+      <span class="go">Open report →</span>
+    </a>
+    <a class="card t" href="./tinycheeny/">
+      <div class="glow"></div>
+      <div class="top"><div class="avatar">♛</div><div><h2>tinycheeny</h2><p>2,084 rated games · Feb 2024 – Dec 2026</p></div></div>
+      <p class="desc">From 400 to a 734 rapid peak, the blitz years, two leaks that cause 92% of losses, a 29-card training plan and a warm-up effect worth 20 points. 118,749 positions checked.</p>
+      <div class="stats"><span class="pill">2,088 games</span><span class="pill">734 rapid peak</span><span class="pill">210 wins on time</span><span class="pill">51.1% score</span></div>
+      <span class="go">Open report →</span>
+    </a>
+  </div>
+  <footer><span><i class="dot"></i>Single-file reports · no tracking · no external scripts</span><span>Not indexed by search engines · share the link directly</span></footer>
+</main>
+</body>
+</html>
